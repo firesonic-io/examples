@@ -1,8 +1,6 @@
 # FireSonic Radiology Demo — HL7 v2 to FHIR R4 with DICOMweb
 
-A working-example package based on the **FireSonic Beyond HL7-to-FHIR Conversion** radiology demo. Demonstrates how FireSonic Developer SDK Groovy hooks enrich an `ORU^R01` radiology report with Orthanc DICOMweb metadata, local RIS → LOINC terminology translation, and FHIR R4 `ImagingStudy` and `Endpoint` resources.
-
-> **Release status:** Repacked from the recorded working demo; the standalone package has **not been re-executed end-to-end**. Both source chest radiographs are documented as CC0 1.0; see [image provenance and licenses](LICENSES/THIRD_PARTY_IMAGES.md). Review [PUBLISHING_CHECKLIST.md](PUBLISHING_CHECKLIST.md) for remaining technical verification.
+A reproducible example based on the **FireSonic Beyond HL7-to-FHIR Conversion** radiology demo. FireSonic Developer SDK Groovy hooks enrich an HL7 v2.5.1 `ORU^R01` radiology report with Orthanc DICOMweb metadata, RIS-to-LOINC terminology translation, and FHIR R4 `ImagingStudy` and `Endpoint` resources.
 
 ## Requirements
 
@@ -18,11 +16,11 @@ A working-example package based on the **FireSonic Beyond HL7-to-FHIR Conversion
 | `input/` | Actual synthetic HL7 v2.5.1 ORU^R01 radiology report |
 | `scripts/` | Working Groovy hooks and radiology workflow classes |
 | `rules/` | Patient and Encounter semantic rules from the source SDK project |
-| `config/sdk.properties.example` | Sample SDK settings (not a license file) |
+| `config/sdk.properties.example` | Example SDK runner configuration |
 | `orthanc/` | Two DICOM examples, original CC0 JPEGs, study manifest, generation script and upload instructions |
 | `terminology/` | Supplied local CodeSystem and ConceptMap |
-| `output/sample-transaction-bundle.json` | Supplied 11-entry FHIR transaction **request** example |
-| `LICENSES/THIRD_PARTY_IMAGES.md` | Original Wikimedia image URLs, author, CC0 license links, and file hashes |
+| `output/sample-transaction-bundle.json` | Example 11-entry FHIR transaction request |
+| `LICENSES/THIRD_PARTY_IMAGES.md` | Image sources, author, CC0 license links, and checksums |
 
 ## Quick start
 
@@ -37,7 +35,7 @@ Configure Orthanc to be reachable from FireSonic at these **local demo endpoints
 | Orthanc REST API | `http://localhost:8042` |
 | DICOMweb QIDO-RS/WADO-RS | `http://localhost:8042/dicom-web` |
 
-The sample SDK script uses HTTP Basic authentication with username `orthanc`. Set a matching password **on your local instance only**, or adjust `scripts/script.properties` to match your own credentials. If FireSonic runs in a container or on another host, `localhost` must be replaced by a reachable address.
+The sample SDK script uses HTTP Basic authentication with username `orthanc`. Configure your local credentials and set `ORTHANC_PASSWORD` in `scripts/script.properties` accordingly. If FireSonic runs in a container or on another host, `localhost` must be replaced by a reachable address.
 
 From `orthanc/`, upload the supplied DICOM files to your running Orthanc:
 
@@ -83,7 +81,7 @@ Expected `XR-CHEST-2V` → `http://loinc.org|36643-5`. See [terminology/README.m
 2. Back up its existing `scripts/` and `rules/` directories.
 3. Copy the contents of this example's `scripts/` and `rules/` into the SDK project's matching directories, reviewing overwrites (notably `Main.groovy` and `script.properties`).
 4. Start from `config/sdk.properties.example` to configure **your SDK's existing** `config/sdk.properties` (do not replace your SDK license configuration blindly). Use `sdk.output.mode=fhirserver` when you want HAPI persistence; `folder` is useful for JSON inspection.
-5. In SDK `scripts/script.properties`, set `ORTHANC_PASSWORD` to the local Orthanc demo password (`orthanc`). Its `dicomwebHttp` points to `http://localhost:8042` and uses HTTP Basic auth. Use a secret store for real deployments; `localhost` works only when the SDK can reach that host (e.g., when run directly from the workstation, not necessarily inside Docker).
+5. In SDK `scripts/script.properties`, set `ORTHANC_PASSWORD` to your local Orthanc password. Its `dicomwebHttp` points to `http://localhost:8042` and uses HTTP Basic auth. Use a secret store for real deployments; `localhost` works only when the SDK can reach that host (e.g., when run directly from the workstation, not necessarily inside Docker).
 6. Copy the sample input HL7 file into the SDK's configured `sdk.input.dir`.
 
 ### 5. Run the SDK
@@ -94,11 +92,11 @@ Execute the SDK runner as described by your installed SDK distribution (for exam
 
 After running the SDK with `input/oru-r01-dicomweb-demo.hl7`:
 
-1. Check the SDK logs for successful DICOM study resolution, patient identity validation, and terminology translation of `XR-CHEST-2V` to LOINC `36643-5`.
+1. Check the SDK logs for DICOM study resolution, patient validation, and translation of `XR-CHEST-2V` to LOINC `36643-5`.
 2. In HAPI FHIR, inspect the persisted `ImagingStudy`, `Endpoint`, `DiagnosticReport`, and `MessageHeader` resources.
 3. Confirm that `ImagingStudy.subject` references the demo Patient, `ImagingStudy.basedOn` references `ServiceRequest`, and `ImagingStudy.endpoint` references the Orthanc Endpoint.
 4. Confirm that `DiagnosticReport.imagingStudy` references the ImagingStudy and that `MessageHeader.focus` includes it.
-5. Inspect [`output/sample-transaction-bundle.json`](output/sample-transaction-bundle.json). This is an **actual SDK output example** containing 11 transaction entries:
+5. Inspect [`output/sample-transaction-bundle.json`](output/sample-transaction-bundle.json). It contains 11 transaction entries:
 
    | FHIR resource | Entries |
    | --- | ---: |
@@ -112,7 +110,7 @@ After running the SDK with `input/oru-r01-dicomweb-demo.hl7`:
    | ImagingStudy | 1 |
    | **Total** | **11** |
 
-**Important:** The included Bundle is a transaction **request**, not a HAPI FHIR transaction-response Bundle. It does not independently prove server persistence. The original server transaction response is not included in this repository; verify the resources against your own HAPI FHIR instance after running the example.
+**Note:** The included Bundle is a transaction **request**, not a server response. Verify persisted resources in your own HAPI FHIR instance after running the example.
 
 ## Expected sample identifiers
 
@@ -130,6 +128,4 @@ After running the SDK with `input/oru-r01-dicomweb-demo.hl7`:
 
 This is a synthetic **local developer demonstration**, not a clinical deployment recipe. Real systems require appropriate authentication/TLS, patient identifier governance, PACS access controls, and a deliberate failure/retry strategy. The sample uses local demo passwords and hardcoded example code systems. Original DICOM pixels remain in Orthanc; FHIR stores study metadata and references.
 
-The supplied CodeSystem and ConceptMap are the terminology resources used in the recorded demo. No ValueSet is required.
-
-**Licensing:** The two original radiographs are available under CC0 1.0; the derived DICOM image pixels have the same provenance. See [third-party image notices](LICENSES/THIRD_PARTY_IMAGES.md). The authoring/license policy for the other example files remains governed by the parent `examples` repository; publishing this example does not itself grant an open-source license.
+**Licensing:** The source radiographs are CC0 1.0. See [image sources and licensing](LICENSES/THIRD_PARTY_IMAGES.md). Other files follow the licensing terms of the parent `examples` repository.

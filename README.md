@@ -11,4 +11,8 @@ Download the FireSonic Developer SDK from [firesonic.io](https://firesonic.io). 
 
 ## License
 
-See the repository license when one is added. No open-source license is granted solely by making the repository public.
+The example source code in this repository is licensed under the [Apache License 2.0](LICENSE).
+
+The FireSonic Integration Platform and Developer SDK are distributed separately under their own license terms.
+
+Third-party assets may have different licenses. The radiology demo's chest X-ray images are available under CC0 1.0; see [Image Sources and Licensing](radiology-demo/LICENSES/THIRD_PARTY_IMAGES.md).
