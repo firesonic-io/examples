@@ -1,0 +1,18 @@
+# Default text files to Unix line endings
+* text=auto eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.dcm binary
+*.zip binary
+*.jar binary
+
+# Preserve HL7 message delimiters
+*.hl7 -text

@@ -1,0 +1,15 @@
+# Local SDK artifacts and credentials
+config/license.lic
+config/certs/
+.env
+*.key
+*.p12
+*.pfx
+# Do not track generated output and regenerated DICOM in this example
+output/*
+!output/sample-transaction-bundle.json
+orthanc/.venv/
+**/__pycache__/
+*.pyc
+.idea/
+*.iml

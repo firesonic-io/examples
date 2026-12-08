@@ -1,0 +1,9 @@
+MSH|^~\&|RIS|KLINIKUM_MUSTERSTADT|FIRESONIC|INTEGRATION|20261125103000+0100||ORU^R01^ORU_R01|RIS202611250008152|P|2.5.1|||AL|NE||UNICODE UTF-8
+PID|1||PAT-DE-0004711^^^KLINIKUM_MUSTERSTADT^MR||Mustermann^Max||19820315|M|||Musterstraße 12^^München^^80331^DE
+PV1|1|O|RAD_AMB^^^KLINIKUM_MUSTERSTADT||||||||||||||||AMB-2026-001284^^^KLINIKUM_MUSTERSTADT&https://klinik-musterstadt.example/fhir/sid/visit-number&URI^VN
+ORC|RE|KIS-ORD-2026-00491^KIS|RIS-ORD-2026-008152^RIS||CM
+OBR|1|KIS-ORD-2026-00491^KIS|RIS-ORD-2026-008152^RIS|XR-CHEST-2V^Röntgen-Thorax in zwei Ebenen^99RIS|||20261125094500+0100|||||||||4711^Schneider^Anna||RAD-2026-008152||||20261125102000+0100||RAD|F
+OBX|1|TX|RAD-EXAM^Untersuchung^99RIS|1|Röntgen-Thorax in zwei Ebenen (p.a. und seitlich).||||||F|||20261125094500+0100
+OBX|2|TX|RAD-IND^Klinische Fragestellung^99RIS|2|Persistierender Husten und subfebrile Temperaturen seit fünf Tagen. Ausschluss einer Pneumonie.||||||F|||20261125094500+0100
+OBX|3|TX|RAD-FIND^Befund^99RIS|3|Beide Lungenfelder sind frei belüftet. Keine fokalen pneumonischen Infiltrate. Kein Pleuraerguss oder Pneumothorax. Herzgröße und Mediastinalkonturen sind unauffällig.||||||F|||20261125094500+0100
+OBX|4|TX|RAD-IMPR^Beurteilung^99RIS|4|Kein Hinweis auf eine akute kardiopulmonale Erkrankung.||||||F|||20261125094500+0100

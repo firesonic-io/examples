@@ -1,0 +1,42 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "fs-demo-99ris-loinc",
+  "url": "https://firesonic.io/fhir/ConceptMap/99RIS-to-LOINC",
+  "version": "1.0.0",
+  "name": "FireSonicDemoRISToLOINC",
+  "title": "FireSonic Demo - RIS to LOINC",
+  "status": "active",
+  "experimental": true,
+  "sourceUri": "https://firesonic.io/fhir/CodeSystem/99RIS",
+  "targetUri": "http://loinc.org",
+  "group": [
+    {
+      "source": "https://firesonic.io/fhir/CodeSystem/99RIS",
+      "target": "http://loinc.org",
+      "element": [
+        {
+          "code": "XR-CHEST-2V",
+          "display": "Röntgen-Thorax in zwei Ebenen",
+          "target": [
+            {
+              "code": "36643-5",
+              "display": "XR Chest 2 Views",
+              "equivalence": "equivalent"
+            }
+          ]
+        },
+        {
+          "code": "RAD-FIND",
+          "display": "Befund",
+          "target": [
+            {
+              "code": "18782-3",
+              "display": "Radiology Study observation (narrative)",
+              "equivalence": "equivalent"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

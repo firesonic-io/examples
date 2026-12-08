@@ -1,0 +1,37 @@
+{
+    "resourceType": "CodeSystem",
+    "id": "fs-demo-99ris",
+    "url": "https://firesonic.io/fhir/CodeSystem/99RIS",
+    "version": "1.0.0",
+    "name": "FireSonicDemoRIS",
+    "title": "FireSonic Demo - Local Radiology Information System Codes",
+    "status": "active",
+    "experimental": true,
+    "date": "2026-11-25",
+    "publisher": "FireSonic",
+    "description": "Synthetic local RIS terminology for the FireSonic HL7 v2 to FHIR DICOMweb integration demonstration.",
+    "content": "complete",
+    "caseSensitive": true,
+    "concept": [
+        {
+            "code": "XR-CHEST-2V",
+            "display": "Röntgen-Thorax in zwei Ebenen"
+        },
+        {
+            "code": "RAD-EXAM",
+            "display": "Untersuchung"
+        },
+        {
+            "code": "RAD-IND",
+            "display": "Klinische Fragestellung"
+        },
+        {
+            "code": "RAD-FIND",
+            "display": "Befund"
+        },
+        {
+            "code": "RAD-IMPR",
+            "display": "Beurteilung"
+        }
+    ]
+}
