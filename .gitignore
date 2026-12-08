@@ -11,6 +11,11 @@ build/
 **/config/*.lic
 **/config/*license*
 **/output/
+# Allow the Radiology demo sample transaction Bundle
+!/radiology-demo/output/
+/radiology-demo/output/*
+!/radiology-demo/output/sample-transaction-bundle.json
+
 **/logs/
 .env
 .env.*

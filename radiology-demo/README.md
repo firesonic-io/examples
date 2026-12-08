@@ -7,7 +7,7 @@ A reproducible example based on the **FireSonic Beyond HL7-to-FHIR Conversion** 
 - FireSonic Developer SDK, installed separately (SDK license and dependencies are not distributed here)
 - Java/IntelliJ IDEA as required by the SDK distribution
 - Orthanc installed independently with its DICOMweb plugin enabled; HAPI FHIR R4 JPA installed independently with transaction and ConceptMap `$translate` support
-- `curl` or `curl.exe` on Windows
+- cURL — required to upload DICOM files to Orthanc and import FHIR terminology resources. On Windows PowerShell, use curl.exe instead of curl
 
 ## Contents
 

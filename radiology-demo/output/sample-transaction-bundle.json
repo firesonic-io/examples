@@ -1,0 +1,736 @@
+{
+	"resourceType": "Bundle",
+	"type": "transaction",
+	"timestamp": "2026-11-26T17:54:44.451Z",
+	"entry": [
+		{
+			"fullUrl": "urn:uuid:226c51d3-1e85-46a9-83ce-252bb1d2e9b0",
+			"resource": {
+				"resourceType": "MessageHeader",
+				"extension": [
+					{
+						"url": "https://firesonic.io/fhir/StructureDefinition/messageheader-message-control-id",
+						"valueString": "RIS202611250008152"
+					},
+					{
+						"url": "https://firesonic.io/fhir/StructureDefinition/messageheader-version-id",
+						"valueString": "2.5.1"
+					},
+					{
+						"url": "https://firesonic.io/fhir/StructureDefinition/messageheader-message-type",
+						"valueCode": "ORU"
+					}
+				],
+				"eventCoding": {
+					"system": "http://terminology.hl7.org/CodeSystem/v2-0003",
+					"code": "R01",
+					"display": "ORU/ACK - Unsolicited observation message"
+				},
+				"destination": [
+					{
+						"endpoint": "FIRESONIC",
+						"receiver": {
+							"identifier": {
+								"value": "INTEGRATION"
+							},
+							"display": "INTEGRATION"
+						}
+					}
+				],
+				"sender": {
+					"identifier": {
+						"value": "KLINIKUM_MUSTERSTADT"
+					},
+					"display": "KLINIKUM_MUSTERSTADT"
+				},
+				"source": {
+					"endpoint": "RIS"
+				},
+				"focus": [
+					{
+						"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+					},
+					{
+						"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+					},
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					},
+					{
+						"reference": "urn:uuid:4136548a-74b8-46cc-bd52-207849ab4333"
+					},
+					{
+						"reference": "urn:uuid:0279f729-5a25-443e-89dc-b240d5439928"
+					},
+					{
+						"reference": "urn:uuid:12f25584-0a25-4d62-b4d1-dfa077da12eb"
+					},
+					{
+						"reference": "urn:uuid:41e08161-fbe8-427a-be8f-cdb33b7edf5b"
+					},
+					{
+						"reference": "urn:uuid:025859b6-7e05-4fc1-a594-b9256ce7c6a1"
+					}
+				]
+			},
+			"request": {
+				"method": "POST",
+				"url": "/MessageHeader"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533",
+			"resource": {
+				"resourceType": "Patient",
+				"identifier": [
+					{
+						"use": "official",
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "MR",
+									"display": "Medical record number"
+								}
+							]
+						},
+						"system": "KLINIKUM_MUSTERSTADT",
+						"value": "PAT-DE-0004711"
+					}
+				],
+				"name": [
+					{
+						"family": "Mustermann",
+						"given": [
+							"Max"
+						]
+					}
+				],
+				"gender": "male",
+				"birthDate": "1982-03-15",
+				"address": [
+					{
+						"line": [
+							"Musterstraße 12"
+						],
+						"city": "München",
+						"postalCode": "80331",
+						"country": "DE"
+					}
+				]
+			},
+			"request": {
+				"method": "POST",
+				"url": "/Patient",
+				"ifNoneExist": "identifier=KLINIKUM_MUSTERSTADT%7CPAT-DE-0004711"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363",
+			"resource": {
+				"resourceType": "Encounter",
+				"contained": [
+					{
+						"resourceType": "Location",
+						"id": "location-9178f290",
+						"name": "RAD_AMB",
+						"mode": "instance",
+						"physicalType": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+									"code": "wa",
+									"display": "Ward"
+								}
+							]
+						},
+						"partOf": {
+							"reference": "#location-1589fe48",
+							"display": "KLINIKUM_MUSTERSTADT"
+						}
+					},
+					{
+						"resourceType": "Location",
+						"id": "location-1589fe48",
+						"name": "KLINIKUM_MUSTERSTADT",
+						"mode": "instance",
+						"physicalType": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+									"code": "si",
+									"display": "Site"
+								}
+							]
+						}
+					}
+				],
+				"identifier": [
+					{
+						"use": "official",
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "VN",
+									"display": "Visit number"
+								}
+							]
+						},
+						"system": "https://klinik-musterstadt.example/fhir/sid/visit-number",
+						"value": "AMB-2026-001284"
+					}
+				],
+				"status": "in-progress",
+				"class": {
+					"system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+					"code": "AMB",
+					"display": "ambulatory"
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"location": [
+					{
+						"location": {
+							"reference": "#location-9178f290",
+							"display": "RAD_AMB"
+						},
+						"status": "active",
+						"physicalType": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+									"code": "wa",
+									"display": "Ward"
+								}
+							]
+						}
+					}
+				]
+			},
+			"request": {
+				"method": "POST",
+				"url": "/Encounter",
+				"ifNoneExist": "identifier=https%3A%2F%2Fklinik-musterstadt.example%2Ffhir%2Fsid%2Fvisit-number%7CAMB-2026-001284"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c",
+			"resource": {
+				"resourceType": "ServiceRequest",
+				"extension": [
+					{
+						"url": "http://hl7.org/fhir/StructureDefinition/businessEvent",
+						"extension": [
+							{
+								"url": "value",
+								"valueCodeableConcept": {
+									"coding": [
+										{
+											"system": "http://terminology.hl7.org/CodeSystem/v2-0119",
+											"code": "RE",
+											"display": "Observations/Performed Service to follow"
+										}
+									]
+								}
+							}
+						]
+					}
+				],
+				"identifier": [
+					{
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "PLAC",
+									"display": "Placer Identifier"
+								}
+							]
+						},
+						"value": "KIS-ORD-2026-00491"
+					},
+					{
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "FILL",
+									"display": "Filler Identifier"
+								}
+							]
+						},
+						"value": "RIS-ORD-2026-008152"
+					}
+				],
+				"status": "completed",
+				"intent": "order",
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "XR-CHEST-2V",
+							"display": "Röntgen-Thorax in zwei Ebenen"
+						},
+						{
+							"system": "http://loinc.org",
+							"code": "36643-5",
+							"display": "XR Chest 2 Views"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				}
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/ServiceRequest?identifier=%7CKIS-ORD-2026-00491"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:4136548a-74b8-46cc-bd52-207849ab4333",
+			"resource": {
+				"resourceType": "DiagnosticReport",
+				"identifier": [
+					{
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "FILL",
+									"display": "Filler Identifier"
+								}
+							]
+						},
+						"value": "RIS-ORD-2026-008152"
+					},
+					{
+						"type": {
+							"coding": [
+								{
+									"system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+									"code": "PLAC",
+									"display": "Placer Identifier"
+								}
+							]
+						},
+						"value": "KIS-ORD-2026-00491"
+					}
+				],
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"status": "final",
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "http://terminology.hl7.org/CodeSystem/v2-0074",
+								"code": "RAD",
+								"display": "Radiology"
+							}
+						]
+					}
+				],
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "XR-CHEST-2V",
+							"display": "Röntgen-Thorax in zwei Ebenen"
+						},
+						{
+							"system": "http://loinc.org",
+							"code": "36643-5",
+							"display": "XR Chest 2 Views"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				},
+				"effectiveDateTime": "2026-11-25T09:45:00+01:00",
+				"issued": "2026-11-25T10:20:00+01:00",
+				"result": [
+					{
+						"reference": "urn:uuid:0279f729-5a25-443e-89dc-b240d5439928"
+					},
+					{
+						"reference": "urn:uuid:12f25584-0a25-4d62-b4d1-dfa077da12eb"
+					},
+					{
+						"reference": "urn:uuid:41e08161-fbe8-427a-be8f-cdb33b7edf5b"
+					},
+					{
+						"reference": "urn:uuid:025859b6-7e05-4fc1-a594-b9256ce7c6a1"
+					}
+				],
+				"imagingStudy": [
+					{
+						"reference": "urn:uuid:e4e8f333-a630-425d-b16b-41f691c41c80"
+					}
+				]
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/DiagnosticReport?identifier=%7CRIS-ORD-2026-008152"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:0279f729-5a25-443e-89dc-b240d5439928",
+			"resource": {
+				"resourceType": "Observation",
+				"extension": [
+					{
+						"url": "http://hl7.org/fhir/StructureDefinition/observation-v2-subid",
+						"extension": [
+							{
+								"url": "original-sub-identifier",
+								"valueString": "1"
+							}
+						]
+					}
+				],
+				"identifier": [
+					{
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:561dfe37-88a3-59b0-b36e-c54a1068ac67"
+					}
+				],
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"status": "final",
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "http://terminology.hl7.org/CodeSystem/observation-category",
+								"code": "imaging",
+								"display": "Imaging"
+							}
+						]
+					}
+				],
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "RAD-EXAM",
+							"display": "Untersuchung"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				},
+				"effectiveDateTime": "2026-11-25T09:45:00+01:00",
+				"valueString": "Röntgen-Thorax in zwei Ebenen (p.a. und seitlich)."
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/Observation?identifier=urn%3Aietf%3Arfc%3A3986%7Curn%3Auuid%3A561dfe37-88a3-59b0-b36e-c54a1068ac67"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:12f25584-0a25-4d62-b4d1-dfa077da12eb",
+			"resource": {
+				"resourceType": "Observation",
+				"extension": [
+					{
+						"url": "http://hl7.org/fhir/StructureDefinition/observation-v2-subid",
+						"extension": [
+							{
+								"url": "original-sub-identifier",
+								"valueString": "2"
+							}
+						]
+					}
+				],
+				"identifier": [
+					{
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:ebd8944a-1ec0-566d-b869-f8ac55d47aa2"
+					}
+				],
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"status": "final",
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "http://terminology.hl7.org/CodeSystem/observation-category",
+								"code": "imaging",
+								"display": "Imaging"
+							}
+						]
+					}
+				],
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "RAD-IND",
+							"display": "Klinische Fragestellung"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				},
+				"effectiveDateTime": "2026-11-25T09:45:00+01:00",
+				"valueString": "Persistierender Husten und subfebrile Temperaturen seit fünf Tagen. Ausschluss einer Pneumonie."
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/Observation?identifier=urn%3Aietf%3Arfc%3A3986%7Curn%3Auuid%3Aebd8944a-1ec0-566d-b869-f8ac55d47aa2"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:41e08161-fbe8-427a-be8f-cdb33b7edf5b",
+			"resource": {
+				"resourceType": "Observation",
+				"extension": [
+					{
+						"url": "http://hl7.org/fhir/StructureDefinition/observation-v2-subid",
+						"extension": [
+							{
+								"url": "original-sub-identifier",
+								"valueString": "3"
+							}
+						]
+					}
+				],
+				"identifier": [
+					{
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:a39730af-765d-5e1d-bc5f-128e18458fe5"
+					}
+				],
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"status": "final",
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "http://terminology.hl7.org/CodeSystem/observation-category",
+								"code": "imaging",
+								"display": "Imaging"
+							}
+						]
+					}
+				],
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "RAD-FIND",
+							"display": "Befund"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				},
+				"effectiveDateTime": "2026-11-25T09:45:00+01:00",
+				"valueString": "Beide Lungenfelder sind frei belüftet. Keine fokalen pneumonischen Infiltrate. Kein Pleuraerguss oder Pneumothorax. Herzgröße und Mediastinalkonturen sind unauffällig."
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/Observation?identifier=urn%3Aietf%3Arfc%3A3986%7Curn%3Auuid%3Aa39730af-765d-5e1d-bc5f-128e18458fe5"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:025859b6-7e05-4fc1-a594-b9256ce7c6a1",
+			"resource": {
+				"resourceType": "Observation",
+				"extension": [
+					{
+						"url": "http://hl7.org/fhir/StructureDefinition/observation-v2-subid",
+						"extension": [
+							{
+								"url": "original-sub-identifier",
+								"valueString": "4"
+							}
+						]
+					}
+				],
+				"identifier": [
+					{
+						"system": "urn:ietf:rfc:3986",
+						"value": "urn:uuid:2c7f9788-7fd1-5ebe-a883-6f60a8eedc9e"
+					}
+				],
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"status": "final",
+				"category": [
+					{
+						"coding": [
+							{
+								"system": "http://terminology.hl7.org/CodeSystem/observation-category",
+								"code": "imaging",
+								"display": "Imaging"
+							}
+						]
+					}
+				],
+				"code": {
+					"coding": [
+						{
+							"system": "https://firesonic.io/fhir/CodeSystem/99RIS",
+							"code": "RAD-IMPR",
+							"display": "Beurteilung"
+						}
+					]
+				},
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"encounter": {
+					"reference": "urn:uuid:625d91c6-260d-41c8-84eb-147c9c2d7363"
+				},
+				"effectiveDateTime": "2026-11-25T09:45:00+01:00",
+				"valueString": "Kein Hinweis auf eine akute kardiopulmonale Erkrankung."
+			},
+			"request": {
+				"method": "PUT",
+				"url": "/Observation?identifier=urn%3Aietf%3Arfc%3A3986%7Curn%3Auuid%3A2c7f9788-7fd1-5ebe-a883-6f60a8eedc9e"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:7445aa76-f6ed-4c52-ae76-993078832fb6",
+			"resource": {
+				"resourceType": "Endpoint",
+				"identifier": [
+					{
+						"system": "https://firesonic.io/fhir/identifier/dicomweb-endpoint",
+						"value": "orthanc-dicomweb"
+					}
+				],
+				"status": "active",
+				"connectionType": {
+					"system": "http://terminology.hl7.org/CodeSystem/endpoint-connection-type",
+					"code": "dicom-wado-rs",
+					"display": "DICOM WADO-RS"
+				},
+				"name": "Orthanc DICOMweb",
+				"payloadType": [
+					{
+						"text": "DICOM"
+					}
+				],
+				"address": "http://localhost:8042/dicom-web"
+			},
+			"request": {
+				"method": "PUT",
+				"url": "Endpoint?identifier=https://firesonic.io/fhir/identifier/dicomweb-endpoint%7Corthanc-dicomweb"
+			}
+		},
+		{
+			"fullUrl": "urn:uuid:e4e8f333-a630-425d-b16b-41f691c41c80",
+			"resource": {
+				"resourceType": "ImagingStudy",
+				"identifier": [
+					{
+						"system": "urn:dicom:uid",
+						"value": "urn:oid:1.2.826.0.1.3680043.8.498.31643393760901230161611776331754462957"
+					},
+					{
+						"system": "https://firesonic.io/fhir/identifier/radiology-accession",
+						"value": "RAD-2026-008152"
+					}
+				],
+				"status": "available",
+				"modality": [
+					{
+						"system": "http://dicom.nema.org/resources/ontology/DCM",
+						"code": "DX"
+					}
+				],
+				"subject": {
+					"reference": "urn:uuid:210c4b69-527e-4588-988f-114f0c676533"
+				},
+				"started": "2026-11-25T09:45:00+01:00",
+				"basedOn": [
+					{
+						"reference": "urn:uuid:54209558-46fd-41ff-ae33-8172c5af473c"
+					}
+				],
+				"endpoint": [
+					{
+						"reference": "urn:uuid:7445aa76-f6ed-4c52-ae76-993078832fb6"
+					}
+				],
+				"numberOfSeries": 1,
+				"numberOfInstances": 2,
+				"series": [
+					{
+						"uid": "1.2.826.0.1.3680043.8.498.67896813164408228595606147592621628601",
+						"number": 1,
+						"modality": {
+							"system": "http://dicom.nema.org/resources/ontology/DCM",
+							"code": "DX"
+						},
+						"description": "Thorax PA und seitlich",
+						"numberOfInstances": 2,
+						"instance": [
+							{
+								"uid": "1.2.826.0.1.3680043.8.498.87451106417160111685245183340351675229",
+								"sopClass": {
+									"system": "urn:dicom:uid",
+									"code": "1.2.840.10008.5.1.4.1.1.1.1"
+								},
+								"number": 1
+							},
+							{
+								"uid": "1.2.826.0.1.3680043.8.498.89855470711261891007108903288187840639",
+								"sopClass": {
+									"system": "urn:dicom:uid",
+									"code": "1.2.840.10008.5.1.4.1.1.1.1"
+								},
+								"number": 2
+							}
+						]
+					}
+				]
+			},
+			"request": {
+				"method": "PUT",
+				"url": "ImagingStudy?identifier=urn:dicom:uid%7Curn:oid:1.2.826.0.1.3680043.8.498.31643393760901230161611776331754462957"
+			}
+		}
+	]
+}
